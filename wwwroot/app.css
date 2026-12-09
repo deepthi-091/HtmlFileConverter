@@ -1,0 +1,168 @@
+:root {
+  --bg: #f5f7fa;
+  --surface: #ffffff;
+  --border: #dde3ea;
+  --text: #1f2933;
+  --muted: #6b7785;
+  --accent: #1a3d6d;
+  --accent-hover: #24518f;
+  --accent-soft: #e8eef7;
+  --danger: #b42318;
+  --radius: 8px;
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 14px/1.5 "Segoe UI", "Noto Sans", system-ui, sans-serif;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Keyboard users must always be able to see what is focused. */
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+/* ---------- header ---------- */
+.top {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 12px 20px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  flex-wrap: wrap;
+}
+.brand { display: flex; align-items: center; gap: 10px; }
+.logo {
+  display: grid; place-items: center;
+  width: 36px; height: 36px; border-radius: 8px;
+  background: var(--accent); color: #fff; font-weight: 700; font-size: 13px;
+}
+.brand h1 { margin: 0; font-size: 16px; }
+.brand p { margin: 0; color: var(--muted); font-size: 12px; }
+
+/* ---------- layout ---------- */
+main { flex: 1; min-height: 0; display: flex; padding: 16px 20px; }
+.panel { display: none; flex: 1; flex-direction: column; gap: 12px; min-height: 0; }
+.panel.active { display: flex; }
+
+.toolbar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.spacer { flex: 1; }
+
+.name, .opt { display: flex; align-items: center; gap: 8px; color: var(--muted); }
+.name input, .opt select {
+  padding: 7px 10px; border: 1px solid var(--border); border-radius: 6px;
+  font: inherit; color: var(--text); background: var(--surface);
+}
+.name input { width: 180px; }
+.check { display: flex; align-items: center; gap: 6px; color: var(--muted); }
+.check input { width: 15px; height: 15px; accent-color: var(--accent); }
+
+button, .file-btn {
+  padding: 8px 14px; border: 1px solid var(--border); border-radius: 6px;
+  background: var(--surface); color: var(--text); font: inherit; cursor: pointer;
+}
+button:hover:not(:disabled), .file-btn:hover { border-color: var(--accent); }
+button.primary { background: var(--accent); border-color: var(--accent); color: #fff; font-weight: 600; }
+button.primary:hover:not(:disabled) { background: var(--accent-hover); }
+button:disabled { opacity: .5; cursor: default; }
+button[hidden] { display: none; }
+
+.split {
+  position: relative;
+  flex: 1; min-height: 420px;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+}
+.pane {
+  display: flex; flex-direction: column; min-height: 0;
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden;
+}
+.pane-head {
+  padding: 8px 12px; border-bottom: 1px solid var(--border);
+  font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted);
+}
+.hint { font-weight: 400; text-transform: none; letter-spacing: 0; margin-left: 6px; }
+textarea {
+  flex: 1; border: 0; resize: none; padding: 14px; outline: none;
+  font: 13px/1.6 Consolas, "Cascadia Mono", "Courier New", monospace; color: var(--text);
+  background: var(--surface);
+}
+textarea:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+iframe { flex: 1; border: 0; width: 100%; background: #fff; }
+#print-frame { position: fixed; width: 0; height: 0; border: 0; visibility: hidden; }
+
+.drop-overlay {
+  position: absolute; inset: 0; display: none; place-items: center;
+  border: 2px dashed var(--accent); border-radius: var(--radius);
+  background: rgba(232, 238, 247, .9); color: var(--accent); font-size: 18px; font-weight: 600;
+}
+.split.dragging .drop-overlay { display: grid; }
+
+/* ---------- footer ---------- */
+.site-footer {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 10px 20px;
+  background: var(--surface); border-top: 1px solid var(--border);
+  color: var(--muted); font-size: 12px;
+}
+.site-footer img { flex: none; }
+
+/* ---------- busy + toast ---------- */
+.busy {
+  position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
+  background: rgba(245, 247, 250, .75); font-weight: 600; color: var(--accent); z-index: 10;
+}
+.busy[hidden] { display: none; }
+.spinner {
+  width: 36px; height: 36px; border-radius: 50%;
+  border: 3px solid var(--accent-soft); border-top-color: var(--accent);
+  animation: spin .8s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.toast {
+  position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+  max-width: min(600px, 90vw); padding: 10px 16px; border-radius: 6px;
+  background: var(--text); color: #fff; z-index: 11; box-shadow: 0 4px 12px rgba(0,0,0,.2);
+}
+.toast.error { background: var(--danger); }
+.toast[hidden] { display: none; }
+
+@media (max-width: 900px) {
+  main { padding: 12px; }
+  .split { grid-template-columns: 1fr; grid-auto-rows: minmax(300px, 1fr); }
+  .name input { width: 140px; }
+  .toolbar { gap: 8px; }
+}
+
+/* The editor chrome follows the OS theme; the preview pane stays white because it shows
+   the document as it will print on paper. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #11161c;
+    --surface: #182029;
+    --border: #2a3542;
+    --text: #e4e9ef;
+    --muted: #93a1b1;
+    --accent: #6fa8ff;
+    --accent-hover: #8dbcff;
+    --accent-soft: #223247;
+    --danger: #f2756a;
+  }
+  .logo, button.primary { color: #0d1319; }
+  .busy { background: rgba(17, 22, 28, .8); }
+  .toast { background: #2a3542; }
+  .drop-overlay { background: rgba(34, 50, 71, .92); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spinner { animation: none; }
+}

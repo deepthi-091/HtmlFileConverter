@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- The only package. Everything else uses what .NET ships with. -->
+    <PackageReference Include="PuppeteerSharp" Version="26.0.0" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- The SSRF guard is internal, not public API. The tests still need to reach it. -->
+    <InternalsVisibleTo Include="HtmlFileConverter.Tests" />
+  </ItemGroup>
+</Project>

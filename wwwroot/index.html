@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HTML File Converter</title>
+<link rel="icon" href="assets/images/gss.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="assets/images/gss.svg">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <span class="logo">&lt;/&gt;</span>
+    <div>
+      <h1>HTML to PDF</h1>
+      <p>HTML → PDF, download or print</p>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="panel active">
+    <div class="toolbar">
+      <label class="file-btn">
+        Open .html file
+        <input type="file" id="html-file" accept=".html,.htm,text/html" hidden>
+      </label>
+
+      <label class="name">
+        File name
+        <input type="text" id="out-name" value="document" spellcheck="false">
+      </label>
+
+      <label class="opt">
+        Page size
+        <select id="page-size">
+          <option value="A4" selected>A4</option>
+          <option value="Letter">Letter</option>
+          <option value="Legal">Legal</option>
+        </select>
+      </label>
+
+      <label class="opt">
+        Orientation
+        <select id="orientation">
+          <option value="portrait" selected>Portrait</option>
+          <option value="landscape">Landscape</option>
+        </select>
+      </label>
+
+      <label class="opt">
+        Margins
+        <select id="margins">
+          <option value="none">None</option>
+          <option value="narrow">Narrow</option>
+          <option value="normal" selected>Normal</option>
+        </select>
+      </label>
+
+      <label class="check">
+        <input type="checkbox" id="print-bg" checked>
+        Print background graphics
+      </label>
+
+      <span class="spacer"></span>
+
+      <button class="primary" id="dl-pdf">Download PDF</button>
+      <button id="print-local">Print</button>
+      <button id="print-server" hidden title="Prints on the office printer connected to the server">Send to printer</button>
+    </div>
+
+    <div class="split" id="html-drop">
+      <div class="pane">
+        <div class="pane-head">HTML <span class="hint">type, paste, or drop an .html file here</span></div>
+        <label class="sr-only" for="html-input">HTML source</label>
+        <textarea id="html-input" spellcheck="false"></textarea>
+      </div>
+      <div class="pane">
+        <div class="pane-head">Preview <span class="hint">how the page looks before conversion</span></div>
+        <iframe id="preview" sandbox title="Preview"></iframe>
+      </div>
+      <div class="drop-overlay">Drop .html file</div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <img src="assets/images/gss.svg" alt="" width="18" height="18">
+  <span>© 2026 Giridhara Software Services Pvt. Ltd. All rights reserved.</span>
+</footer>
+
+<div id="busy" class="busy" hidden><div class="spinner"></div><span id="busy-text">Converting…</span></div>
+<div id="toast" class="toast" role="status" hidden></div>
+
+<!-- Printing loads the generated PDF here, then calls print() on it. -->
+<iframe id="print-frame" title="Print" hidden></iframe>
+
+<script src="app.js"></script>
+</body>
+</html>
